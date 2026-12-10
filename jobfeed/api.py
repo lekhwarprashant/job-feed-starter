@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, Query
+from fastapi.responses import RedirectResponse
 
 from jobfeed.feed import load, search
 
@@ -9,6 +10,12 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
 JOBS = load(DATA_PATH)  # loaded once at startup; a missing file fails fast
 
 app = FastAPI(title="Job Feed API")
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    """Send visitors of the bare URL to the interactive docs instead of a 404."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/jobs")

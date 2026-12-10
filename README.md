@@ -9,8 +9,10 @@ See `ISSUE.md` for the original task and `NOTES.md` for what was changed.
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # runtime + test/dev tools
 ```
+
+`requirements.txt` holds only what the deployed API needs (FastAPI).
 
 ## Run the tests
 
@@ -46,6 +48,17 @@ Response (`200`, newest first; `count` is `0` when nothing matches):
 ```
 
 Invalid parameters (for example `fresher_only=maybe`, or `q` longer than 100 characters) return `422`.
+
+## Deploy (Vercel)
+
+GitHub Pages and Netlify only host static files, so the Python API is deployed on Vercel.
+Vercel finds the FastAPI `app` in the root `app.py` and installs `requirements.txt`, so no `vercel.json` is needed.
+
+1. On vercel.com, **Add New → Project**, then import this GitHub repo.
+2. Leave the defaults (Framework: FastAPI, no build command), then click **Deploy**.
+3. Open `https://<project>.vercel.app/jobs?city=Pune&q=analyst`. The bare URL redirects to `/docs`.
+
+Every push to `main` redeploys automatically.
 
 ## Use from Python
 

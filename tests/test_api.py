@@ -45,5 +45,17 @@ def test_invalid_inputs_return_422():
     assert client.get("/jobs", params={"q": "x" * 101}).status_code == 422
 
 
+def test_root_redirects_to_docs():
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 307
+    assert r.headers["location"] == "/docs"
+
+
+def test_vercel_entrypoint_exposes_app():
+    import app as entrypoint
+
+    assert entrypoint.app is app
+
+
 def test_only_get_is_allowed():
     assert client.post("/jobs").status_code == 405
